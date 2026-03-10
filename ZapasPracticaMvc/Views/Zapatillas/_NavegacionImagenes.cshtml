@@ -1,0 +1,34 @@
+﻿@model ZapasNumImagenes
+
+<input type="hidden" id="posicionActual" value="1" />
+<input type="hidden" id="idZapatillaActual" value="@Model.IdZapatilla" />
+<input type="hidden" id="numImagenesTotal" value="@Model.NumImagenes" />
+
+<p id="textoPosicion">1 de @Model.NumImagenes</p>
+
+<ul class="list-group list-group-horizontal">
+    <li class="list-group-item">
+        <button id="botonprimero" class="btn btn-primary">
+            Primero
+        </button>
+    </li>
+    <li class="list-group-item">
+        <button id="botonanterior" class="btn btn-primary">
+            Anterior
+        </button>
+    </li>
+    <li class="list-group-item">
+        <button id="botonsiguiente" class="btn btn-primary">
+            Siguiente
+        </button>
+    </li>
+    <li class="list-group-item">
+        <button id="botonultimo" class="btn btn-primary">
+            Ultimo
+        </button>
+    </li>
+</ul>
+
+<div id="contenedorImagen">
+    <!-- Las imágenes se cargarán aquí -->
+</div>

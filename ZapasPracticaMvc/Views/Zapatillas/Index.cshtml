@@ -1,0 +1,25 @@
+﻿@model List<Zapatilla>
+
+<h1>Zapatillas</h1>
+<div>
+    @foreach(Zapatilla zapatilla in Model)
+    {
+        <a asp-controller="Zapatillas"
+        asp-action="Details" 
+        asp-route-idZapatilla="@zapatilla.IdProducto"
+        class="btn btn-info">
+            @zapatilla.Nombre
+        </a>
+    }
+</div>
+<div>
+    @foreach(Zapatilla zapatilla in Model)
+    {
+        <a asp-controller="Zapatillas"
+        asp-action="DetailsEasy" 
+        asp-route-idZapatilla="@zapatilla.IdProducto"
+        class="btn btn-danger">
+            @zapatilla.Nombre SIN PARTIAL VIEW
+        </a>
+    }
+</div>

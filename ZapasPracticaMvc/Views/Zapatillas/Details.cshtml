@@ -1,0 +1,74 @@
+﻿@model Zapatilla
+@{
+    var zapatillaId = Model.IdProducto;
+}
+
+@section Scripts{
+    <script>
+        var id = @zapatillaId;
+        
+        $(document).ready(function(){
+            // Cargar la navegación inicial
+            $("#contenedorImagenes").load("/Zapatillas/_NavegacionImagenes?idZapatilla=" + id, function(){
+                inicializarEventos();
+                cargarImagen(1);
+            });
+        });
+        
+        function inicializarEventos() {
+            $("#botonprimero").click(function(){
+                cargarImagen(1);
+            });
+            
+            $("#botonanterior").click(function(){
+                var posicion = parseInt($("#posicionActual").val());
+                if(posicion > 1) {
+                    cargarImagen(posicion - 1);
+                }
+            });
+            
+            $("#botonsiguiente").click(function(){
+                var posicion = parseInt($("#posicionActual").val());
+                var numImagenes = parseInt($("#numImagenesTotal").val());
+                if(posicion < numImagenes) {
+                    cargarImagen(posicion + 1);
+                }
+            });
+            
+            $("#botonultimo").click(function(){
+                var numImagenes = parseInt($("#numImagenesTotal").val());
+                cargarImagen(numImagenes);
+            });
+        }
+        
+        function cargarImagen(posicion) {
+            var idZapatilla = parseInt($("#idZapatillaActual").val());
+            var numImagenes = parseInt($("#numImagenesTotal").val());
+            
+            $("#posicionActual").val(posicion);
+            $("#contenedorImagen").load("/Zapatillas/_ImagenZapa?posicion=" + posicion + "&idZapatilla=" + idZapatilla, function(){
+                $("#textoPosicion").text(posicion + " de " + numImagenes);
+            });
+        }
+    </script>
+}
+
+@if(Model != null)
+{
+    <div>
+        <h1>Nombre: @Model.Nombre</h1>
+        <hr />
+        <h2>@Model.Descripcion</h2>
+        <hr />
+        <h2>Precio: @Model.Precio</h2>
+        <hr />
+    </div>
+
+    <div id="contenedorImagenes">
+        <!-- Aquí se carga la partial view con AJAX -->
+    </div>
+}
+else
+{
+    <h1>No se encuentra la zapatilla</h1>
+}

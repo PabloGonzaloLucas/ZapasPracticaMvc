@@ -1,6 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using ZapasPracticaMvc.Data;
+using ZapasPracticaMvc.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+string connectionString = builder.Configuration.GetConnectionString("SqlZapas");
+builder.Services.AddTransient<RepositoryZapatillas>();
+builder.Services.AddDbContext<ZapatillasContext>(opt => opt.UseSqlServer(connectionString));
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -24,6 +33,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
 
 
 app.Run();

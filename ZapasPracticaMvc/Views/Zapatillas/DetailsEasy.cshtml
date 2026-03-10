@@ -1,0 +1,43 @@
+﻿@model ImagenZapatilla
+@{
+    Zapatilla zapatilla = ViewBag.Zapatilla;
+}
+@if (Model != null)
+{
+    <div>
+        <h1>Nombre: @zapatilla.Nombre</h1>
+        <h2>@zapatilla.Descripcion</h2>
+        <h2>Precio: @zapatilla.Precio</h2>
+    </div>
+
+    <div>
+        <ul class="list-group list-group-horizontal">
+            <li class="list-group-item">
+                <a asp-controller="Zapatillas" asp-action="DetailsEasy" asp-route-posicion="1" asp-route-idZapatilla="@zapatilla.IdProducto">
+                    Primero
+                </a>
+            </li>
+            <li class="list-group-item">
+                <a asp-controller="Zapatillas" asp-action="DetailsEasy" asp-route-posicion="@ViewBag.ANTERIOR" asp-route-idZapatilla="@zapatilla.IdProducto">
+                    Anterior
+                </a>
+            </li>
+            <li class="list-group-item">
+                <a asp-controller="Zapatillas" asp-action="DetailsEasy" asp-route-posicion="@ViewBag.SIGUIENTE" asp-route-idZapatilla="@zapatilla.IdProducto">
+                    Siguiente
+                </a>
+            </li>
+            <li class="list-group-item">
+                <a asp-controller="Zapatillas" asp-action="DetailsEasy" asp-route-posicion="@ViewBag.ULTIMO" asp-route-idZapatilla="@zapatilla.IdProducto">
+                    Ultimo
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <img src="@Model.Imagen"/>
+}
+else
+{
+    <h1>No se encuentra la zapatilla</h1>
+}
